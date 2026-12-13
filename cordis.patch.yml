@@ -1,0 +1,7 @@
+# dsh-url-router-web bundle patch: the Web browser build of the URL router.
+#
+# Do not enable alongside another fragment writer (dsh-url-router or dsh-url-router-win)
+# in the same profile.
+- insert:
+    - id: dsh-url-router-web
+      name: 'dsh-url-router-web'

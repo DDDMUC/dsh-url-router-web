@@ -1,0 +1,60 @@
+{
+  "name": "dsh-url-router-web",
+  "version": "0.1.0",
+  "description": "DSH 地址栏路由插件的 Web 浏览器版：支持缩短的工作区链接、子代理名称识别、全界面路由、侧栏新标签页真链接与右键复制；不画顶部假地址栏，可在插件设置页按需开启「快捷跳转面板（Ctrl+K）」（支持 6 色分类标签、置顶「已固定」与页内/轮次搜索）。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DDDMUC/dsh-url-router-web.git"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.0-rc.2": "compatible",
+        "0.2.1-rc.3": "compatible",
+        "0.2.2-rc.2": "compatible",
+        "0.2.2-rc.3": "compatible",
+        "0.3.0-rc.1": "compatible"
+      }
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "url",
+    "router",
+    "web",
+    "deep-link"
+  ],
+  "license": "MIT"
+}
